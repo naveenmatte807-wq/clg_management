@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}
+Staff Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h1>Staff Dashboard</h1>
+
+<div class="card">
+
+    <p>
+        <strong>Department:</strong>
+        {{ profile.department }}
+    </p>
+
+    <p>
+        <strong>Students:</strong>
+        {{ student_count }}
+    </p>
+
+    <p>
+        <strong>Pending Leave:</strong>
+        {{ pending_leaves }}
+    </p>
+
+</div>
+
+<div class="card">
+
+    <h2>Assigned Subjects</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Code</th>
+                <th>Course</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for subject in subjects %}
+
+            <tr>
+                <td>{{ subject.name }}</td>
+                <td>{{ subject.code }}</td>
+                <td>{{ subject.course.name }}</td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="3">No subjects assigned.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

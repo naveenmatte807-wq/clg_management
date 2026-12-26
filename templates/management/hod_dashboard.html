@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}
+HOD Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h1>HOD Dashboard</h1>
+
+<p class="muted">
+    Manage academic records and college activities.
+</p>
+
+<div class="grid">
+
+    <div class="card">
+        Students
+        <div class="metric">{{ student_count }}</div>
+    </div>
+
+    <div class="card">
+        Staff
+        <div class="metric">{{ staff_count }}</div>
+    </div>
+
+    <div class="card">
+        Courses
+        <div class="metric">{{ course_count }}</div>
+    </div>
+
+    <div class="card">
+        Subjects
+        <div class="metric">{{ subject_count }}</div>
+    </div>
+
+    <div class="card">
+        Pending Leave Requests
+        <div class="metric">{{ pending_leaves }}</div>
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h2>Recent Leave Applications</h2>
+
+    {% for leave in recent_leaves %}
+
+        <p>
+            {{ leave.user.username }} -
+            {{ leave.start_date }} to {{ leave.end_date }}
+            - {{ leave.get_status_display }}
+        </p>
+
+    {% empty %}
+
+        <p>No leave applications found.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'hod_leave_list' %}" class="btn">
+        Review Applications
+    </a>
+
+</div>
+
+{% endblock %}

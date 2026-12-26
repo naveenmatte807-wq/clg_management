@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h1>Student Dashboard</h1>
+
+<div class="card">
+
+    <p>
+        <strong>Name:</strong>
+        {{ request.user.get_full_name }}
+    </p>
+
+    <p>
+        <strong>Roll Number:</strong>
+        {{ profile.roll_number }}
+    </p>
+
+    <p>
+        <strong>Course:</strong>
+        {{ profile.course.name }}
+    </p>
+
+    <p>
+        <strong>Admission Year:</strong>
+        {{ profile.admission_year }}
+    </p>
+
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        Total Attendance
+        <div class="metric">{{ total_attendance }}</div>
+    </div>
+
+    <div class="card">
+        Present
+        <div class="metric">{{ present_count }}</div>
+    </div>
+
+    <div class="card">
+        Attendance Percentage
+        <div class="metric">{{ attendance_percentage }}%</div>
+    </div>
+
+    <div class="card">
+        Results Published
+        <div class="metric">{{ result_count }}</div>
+    </div>
+
+    <div class="card">
+        Pending Leave
+        <div class="metric">{{ pending_leaves }}</div>
+    </div>
+
+</div>
+
+{% endblock %}

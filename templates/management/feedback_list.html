@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+    <h1>{{ title }}</h1>
+
+    {% for item in feedback_items %}
+
+        <div class="card">
+
+            <p>
+                <strong>{{ item.user.username }}</strong>
+                - {{ item.created_at }}
+            </p>
+
+            <p>
+                {{ item.message }}
+            </p>
+
+            <p>
+                <strong>Response:</strong>
+                {{ item.response|default:"Not answered yet" }}
+            </p>
+
+            <a
+                href="{% url 'reply_feedback' item.pk %}"
+                class="btn"
+            >
+                Reply
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No feedback submitted yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

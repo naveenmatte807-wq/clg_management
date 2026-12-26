@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}College Management System{% endblock %}</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #1f2937;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .nav a, .btn {
+            background: #1d4ed8;
+            color: white;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .secondary {
+            background: #475569;
+        }
+
+        .danger {
+            background: #b91c1c;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(180px, 1fr)
+            );
+            gap: 14px;
+        }
+
+        .metric {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1d4ed8;
+            margin-top: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            max-width: 560px;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        .messages {
+            list-style: none;
+            padding: 0;
+        }
+
+        .messages li {
+            background: #e0f2fe;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+        }
+
+        .muted {
+            color: #64748b;
+        }
+
+        .inline {
+            display: inline-block;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <a href="{% url 'dashboard' %}">
+            <strong>College Management System</strong>
+        </a>
+    </div>
+
+    <div>
+        {% if request.user.is_authenticated %}
+
+            {{ request.user.get_full_name|default:request.user.username }}
+
+            <form class="inline" method="post"
+                  action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn secondary" type="submit">
+                    Logout
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+
+        {% endif %}
+    </div>
+</header>
+
+<main>
+
+    {% if request.user.is_authenticated %}
+
+    <nav class="nav">
+
+        {% if request.user.role == "HOD" %}
+
+            <a href="{% url 'hod_dashboard' %}">Dashboard</a>
+            <a href="{% url 'student_list' %}">Students</a>
+            <a href="{% url 'staff_list' %}">Staff</a>
+            <a href="{% url 'course_list' %}">Courses</a>
+            <a href="{% url 'subject_list' %}">Subjects</a>
+            <a href="{% url 'hod_leave_list' %}">Leave</a>
+            <a href="{% url 'hod_feedback_list' %}">Feedback</a>
+            <a href="{% url 'hod_attendance_list' %}">Attendance</a>
+            <a href="{% url 'hod_result_list' %}">Results</a>
+
+        {% elif request.user.role == "STAFF" %}
+
+            <a href="{% url 'staff_dashboard' %}">Dashboard</a>
+            <a href="{% url 'take_attendance' %}">Attendance</a>
+            <a href="{% url 'add_result' %}">Add Result</a>
+            <a href="{% url 'staff_leave' %}">Apply Leave</a>
+            <a href="{% url 'staff_feedback' %}">Feedback</a>
+
+        {% elif request.user.role == "STUDENT" %}
+
+            <a href="{% url 'student_dashboard' %}">Dashboard</a>
+            <a href="{% url 'student_attendance' %}">Attendance</a>
+            <a href="{% url 'student_results' %}">Results</a>
+            <a href="{% url 'student_leave' %}">Apply Leave</a>
+            <a href="{% url 'student_leave_history' %}">Leave History</a>
+            <a href="{% url 'student_feedback' %}">Feedback</a>
+
+        {% endif %}
+
+    </nav>
+
+    {% endif %}
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+</body>
+</html>

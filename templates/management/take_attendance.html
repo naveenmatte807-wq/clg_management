@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+    <h1>Take Attendance</h1>
+
+    <form method="get">
+
+        <p>
+            <label>Subject</label>
+
+            <select name="subject" required>
+
+                <option value="">Select Subject</option>
+
+                {% for subject in subjects %}
+
+                    <option value="{{ subject.pk }}"
+                        {% if selected_subject and selected_subject.pk == subject.pk %}
+                            selected
+                        {% endif %}>
+
+                        {{ subject.name }} - {{ subject.course.name }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </p>
+
+        <p>
+            <label>Date</label>
+
+            <input
+                type="date"
+                name="date"
+                value="{{ selected_date }}"
+                required
+            >
+        </p>
+
+        <button class="btn" type="submit">
+            Load Students
+        </button>
+
+    </form>
+
+</div>
+
+{% if selected_subject %}
+
+<div class="card">
+
+    <h2>{{ selected_subject.name }}</h2>
+
+    <p class="muted">
+        Select the students who are present.
+        Unchecked students will be marked absent.
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <input
+            type="hidden"
+            name="subject"
+            value="{{ selected_subject.pk }}"
+        >
+
+        <input
+            type="hidden"
+            name="date"
+            value="{{ selected_date }}"
+        >
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Student</th>
+                    <th>Present</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <td>{{ student.roll_number }}</td>
+
+                    <td>{{ student.user.get_full_name }}</td>
+
+                    <td>
+                        <input
+                            type="checkbox"
+                            name="present_students"
+                            value="{{ student.pk }}"
+                        >
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="3">No enrolled students found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% if students %}
+
+            <br>
+
+            <button class="btn" type="submit">
+                Save Attendance
+            </button>
+
+        {% endif %}
+
+    </form>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
